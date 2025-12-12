@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Stats - {{ habit[1] }}{% endblock %}
+
+{% block content %}
+<div class="stats-container">
+    <div class="stats-header">
+        <h2>📊 Statistics: {{ habit[1] }}</h2>
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">Back to Home</a>
+    </div>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <h3>Weekly Summary</h3>
+            <p class="stat-big">{{ weekly.completed_days }}/7 days</p>
+            <p class="stat-small">{{ "%.1f"|format(weekly.completion_rate) }}% completion rate</p>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">🔥</div>
+            <h3>Current Streak</h3>
+            <p class="stat-big">{{ current_streak }} days</p>
+            <p class="stat-small">Keep it going!</p>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">🏆</div>
+            <h3>Longest Streak</h3>
+            <p class="stat-big">{{ longest.length }} days</p>
+            {% if longest.length > 0 %}
+            <p class="stat-small">{{ longest.start_date }} to {{ longest.end_date }}</p>
+            {% else %}
+            <p class="stat-small">Start logging to track streaks!</p>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="recent-logs">
+        <h3>Recent Activity (Last 30 Days)</h3>
+        
+        {% if recent_logs %}
+        <table class="logs-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in recent_logs %}
+                <tr class="{% if log[3] %}completed{% else %}incomplete{% endif %}">
+                    <td>{{ log[2] }}</td>
+                    <td>
+                        {% if log[3] %}
+                        <span class="badge badge-success">✓ Completed</span>
+                        {% else %}
+                        <span class="badge badge-danger">✗ Missed</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ log[4] if log[4] else '-' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="empty-message">No logs yet. Start tracking your habit!</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

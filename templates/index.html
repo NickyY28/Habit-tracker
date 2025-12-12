@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Habit Tracker{% endblock %}
+
+{% block content %}
+<div class="welcome-section">
+    <h2>Welcome to Your Habit Tracker! 🌟</h2>
+    <p>Track your daily habits and build lasting routines.</p>
+</div>
+
+{% if habits %}
+<div class="habits-grid">
+    {% for habit in habits %}
+    <div class="habit-card">
+        <div class="habit-header">
+            <h3>{{ habit.name }}</h3>
+            <div class="habit-actions">
+                <a href="{{ url_for('log_habit_page', habit_id=habit.id) }}" class="btn btn-small btn-primary">Log</a>
+                <a href="{{ url_for('view_stats', habit_id=habit.id) }}" class="btn btn-small btn-info">Stats</a>
+                <form action="{{ url_for('delete_habit', habit_id=habit.id) }}" method="POST" style="display: inline;">
+                    <button type="submit" class="btn btn-small btn-danger" onclick="return confirm('Delete this habit?')">Delete</button>
+                </form>
+            </div>
+        </div>
+        
+        {% if habit.description %}
+        <p class="habit-description">{{ habit.description }}</p>
+        {% endif %}
+        
+        <div class="habit-stats">
+            <div class="stat">
+                <span class="stat-label">🔥 Current Streak</span>
+                <span class="stat-value">{{ habit.current_streak }} days</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">📊 Weekly Rate</span>
+                <span class="stat-value">{{ "%.1f"|format(habit.weekly_rate) }}%</span>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <h3>No habits yet! 📭</h3>
+    <p>Start building better habits today.</p>
+    <a href="{{ url_for('create_habit') }}" class="btn btn-primary">Create Your First Habit</a>
+</div>
+{% endif %}
+
+{% endblock %}
